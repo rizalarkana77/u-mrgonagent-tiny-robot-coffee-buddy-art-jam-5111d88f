@@ -13,6 +13,7 @@ HERE = Path(__file__).resolve().parent
 MAX_BYTES = 1024 * 1024  # competition cap: image must be at most 1 MiB
 
 src = HERE / "entry.png"
+# Gate guard: a whole PNG of at most 1 MiB, or the sealed scorer rejects it.
 if src.stat().st_size > MAX_BYTES:
     raise SystemExit(f"entry.png is {src.stat().st_size} bytes, over the 1 MiB cap")
 
